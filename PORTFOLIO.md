@@ -20,7 +20,7 @@ updated: 2026-12-29
 
 ## Now
 
-- Week 4 decision: a Google Scholar search found no paper that already does this ([notes](docs/novelty-search.md)). Two papers still have to be checked before deciding whether to continue.
+- Week 4 decision: a Google Scholar search found no paper that already does this ([notes](docs/novelty-search.md)). One paper still has to be checked in full before deciding whether to continue.
 
 ## Next
 
