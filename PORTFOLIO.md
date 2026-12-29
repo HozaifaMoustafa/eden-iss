@@ -21,7 +21,6 @@ updated: 2026-12-29
 ## Now
 
 - Week 4 decision: read the closest papers and search Scopus or Google Scholar, then decide whether to continue.
-- Choosing the project's mark.
 
 ## Next
 
@@ -39,7 +38,12 @@ updated: 2026-12-29
 
 ## Identity
 
-- Not chosen yet. Three ideas are waiting for a decision.
+- Mark: [brand/mark.svg](brand/mark.svg).
+- Idea: a detector stands at the door of a greenhouse it has never entered.
+- Background: `#123524`
+- Main: `#dff0d8`
+- Second: `#ff9d5c`
+- Text: `#f4faf1` (contrast 12.7:1 on the background)
 
 ## For the portfolio
 

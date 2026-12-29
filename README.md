@@ -1,3 +1,5 @@
+<img src="brand/mark.svg" width="96" alt="A greenhouse with a detector standing at its door">
+
 # Eden ISS (working title)
 
 **If a sensor fault detector is built on some greenhouses, does it still work in a greenhouse it has never seen?**
@@ -34,6 +36,10 @@ python scripts/control_same_size.py
 ```
 
 In the cloud, use [notebooks/weeks_1_to_3.ipynb](notebooks/weeks_1_to_3.ipynb) on Kaggle or Colab.
+
+## Licence
+
+The code is under the [MIT License](LICENSE). The datasets keep their own licences, listed above.
 
 ---
 

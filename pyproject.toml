@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "ceafaults"
 version = "0.1.0"
 description = "Cross-facility benchmark for greenhouse sensor fault detection"
+license = { text = "MIT" }
 authors = [{ name = "Hozaifa Moustafa" }]
 requires-python = ">=3.10"
 dependencies = ["numpy", "pandas>=2.0", "pyarrow", "scikit-learn", "lightgbm", "matplotlib"]

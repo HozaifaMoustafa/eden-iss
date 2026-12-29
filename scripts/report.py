@@ -25,7 +25,7 @@ LABELS = {
     "lofo": "lofo: trained on the other four",
     "lofo_recal": "lofo_recal: lofo, threshold reset here",
 }
-COLORS = {"within": "#2a78d6", "lofo": "#eb6834", "lofo_recal": "#1baf7a"}
+COLORS = {"within": "#0a6b3d", "lofo": "#dc7029", "lofo_recal": "#5b7fd6"}
 CELL = ["channel", "fault", "severity"]
 
 
