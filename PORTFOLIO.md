@@ -17,15 +17,17 @@ updated: 2026-12-29
 - Early result: in unseen greenhouses, the best detector reaches a macro-F1 of 0.43. This is the mean over five facilities, each tested by a model trained on the other four (`results/summary.csv`, commit `b2977ce`).
 - Early result: that detector's false alarm rate is 8.0% on average against a 1% target, measured on windows without injected faults (`results/summary.csv`, commit `b2977ce`).
 - Early result: four of the five gates pass (`results/gates.csv`, commit `b2977ce`). The fifth, novelty, is still open.
+- Early result: at equal training size, moving to an unseen greenhouse costs the best detector 0.135 macro-F1 on average, and four times more data from other greenhouses gives back 0.060. Measured at 1% false alarms, five repeats, five facilities (`results/training_size_effects.csv`, commit `3d6c1ea`).
 
 ## Now
 
-- Week 4 decision: a Google Scholar search found no paper that already does this ([notes](docs/novelty-search.md)). One paper still has to be checked in full before deciding whether to continue.
+- Week 4 decision: a Google Scholar search found no paper that already does this ([notes](docs/novelty-search.md)). One paper still has to be checked in full before the final decision. Its author has been asked.
+- Week 5 work has started while that answer is pending.
 
 ## Next
 
-- If the decision is to continue: foundation models, and adapting with a few days of data from the new greenhouse.
-- Candidates for real faults, and separating the effect of training size from the effect of moving to a new facility.
+- Adapting with a few days of data from the new greenhouse, then foundation models.
+- Candidates for real faults.
 - Paper draft, a frozen release, then a Streamlit demo.
 
 ## Data sources
