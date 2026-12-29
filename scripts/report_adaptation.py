@@ -65,13 +65,18 @@ def main() -> None:
     point = scores.groupby(KEYS).apply(lambda p: pd.Series({m: macro(p, m) for m in ("f1", "auc")}))
     effects = []
     for days in DAYS:
-        for other, key in (("source", 0), ("own_only", days), ("pooled", days)):
+        for method, other, key in (
+            ("weighted", "source", 0),
+            ("weighted", "own_only", days),
+            ("weighted", "pooled", days),
+            ("pooled", "source", 0),  # added after seeing the results
+        ):
             for metric in ("f1", "auc"):
                 for facility in FACILITIES:
-                    left, right = ("weighted", days, facility), (other, key, facility)
+                    left, right = (method, days, facility), (other, key, facility)
                     low, high = interval(draws[(*left, metric)] - draws[(*right, metric)])
                     value = point.loc[left, metric] - point.loc[right, metric]
-                    effects.append((f"weighted - {other}", days, metric, facility, value, low, high))
+                    effects.append((f"{method} - {other}", days, metric, facility, value, low, high))
     columns = ["comparison", "days", "metric", "facility", "value", "low", "high"]
     effects = pd.DataFrame(effects, columns=columns)
     effects.round(4).to_csv(OUT / "adaptation_effects.csv", index=False)
@@ -90,7 +95,8 @@ def main() -> None:
 def figure(table: pd.DataFrame, ceiling: pd.Series) -> None:
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
     styles = {
-        "weighted": ("#dc7029", "D", "other greenhouses + new days"),
+        "pooled": ("#0a6b3d", "o", "added, equal weight"),
+        "weighted": ("#dc7029", "D", "added, half of the weight"),
         "own_only": ("#5b7fd6", "s", "new days alone"),
     }
     average = table.groupby(["method", "days"])["f1_matched"].mean().reset_index()
@@ -99,12 +105,12 @@ def figure(table: pd.DataFrame, ceiling: pd.Series) -> None:
         panels.append((NAMES.get(f, "Cartagena"), table[table["facility"] == f], ceiling[f]))
     fig, axes = plt.subplots(1, 6, figsize=(12, 3.5), sharey=True)
     for axis, (title, part, top) in zip(axes, panels, strict=True):
-        axis.axhline(top, color="#0a6b3d", lw=1.5, ls="--", label="36 own windows over the whole past")
+        axis.axhline(top, color="#555555", lw=1.5, ls="--", label="36 own windows over the whole past")
         start = part.query("method == 'source'")["f1_matched"].iloc[0]
         for method, (color, marker, label) in styles.items():
             line = part[part["method"] == method].sort_values("days")
             x, y = np.arange(1, 5), line["f1_matched"].to_numpy()
-            if method == "weighted":
+            if method != "own_only":
                 x, y = np.arange(5), np.concatenate([[start], y])
             axis.plot(x, y, color=color, marker=marker, lw=2, ms=6, label=label)
         axis.set_xticks(range(5), ["0", *map(str, DAYS)])
@@ -113,7 +119,7 @@ def figure(table: pd.DataFrame, ceiling: pd.Series) -> None:
     axes[0].set_ylim(0)
     axes[0].set_ylabel("Macro-F1 at 1% false alarms")
     fig.supxlabel("Recorded days from the new greenhouse", fontsize=10, y=0.1)
-    fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=3, frameon=False)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=4, frameon=False)
     fig.tight_layout(rect=(0, 0.1, 1, 1))
     fig.savefig(OUT / "adaptation.png", dpi=170)
 
