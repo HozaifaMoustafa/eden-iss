@@ -1,0 +1,49 @@
+---
+title: Eden ISS
+status: In research · since Apr 2025
+building: true
+summary: Greenhouse sensors drift, freeze and fail. If a fault detector learns on some greenhouses, does it still work in one it has never seen? This project tests that on public data from five facilities.
+stack: [Python, NumPy, pandas, PyArrow, scikit-learn, LightGBM, PyTorch, Matplotlib, pytest, Jupyter]
+updated: 2026-12-29
+---
+
+"Eden ISS" is a working title. This is an independent project, not part of DLR's EDEN ISS.
+
+## Done
+
+- Research plan with five go/no-go gates, written before any result was computed (commit `c49237f`).
+- Data pipeline for five facilities, with 31 to 40 four-day test windows each (counted in `results/windows.csv`, commit `b2977ce`).
+- Six types of injected fault at three severities, and seven detectors (code and 41 passing tests, commit `e34319b`).
+- Early result: in unseen greenhouses, the best detector reaches a macro-F1 of 0.43. This is the mean over five facilities, each tested by a model trained on the other four (`results/summary.csv`, commit `b2977ce`).
+- Early result: that detector's false alarm rate is 8.0% on average against a 1% target, measured on windows without injected faults (`results/summary.csv`, commit `b2977ce`).
+- Early result: four of the five gates pass (`results/gates.csv`, commit `b2977ce`). The fifth, novelty, is not checked yet.
+
+## Now
+
+- Week 4 decision: read the closest papers and search Scopus or Google Scholar, then decide whether to continue.
+- Choosing the project's mark.
+
+## Next
+
+- If the decision is to continue: foundation models, and adapting with a few days of data from the new greenhouse.
+- Candidates for real faults, and separating the effect of training size from the effect of moving to a new facility.
+- Paper draft, a frozen release, then a Streamlit demo.
+
+## Data sources
+
+- EDEN ISS, Antarctica: [Zenodo 11485183](https://zenodo.org/records/11485183). Owner: German Aerospace Center (DLR). Licence: CC BY 4.0.
+- Bleiswijk, Netherlands: [4TU.ResearchData](https://data.4tu.nl/datasets/fa102772-32db-4b30-bace-12f2016722ce). Owner: Wageningen University & Research. Licence: CC BY 4.0.
+- Álava, Spain: [Zenodo 21037153](https://doi.org/10.5281/zenodo.21037153). Owner: a commercial grower the source does not name; published by a team at Universitat Politècnica de València. Licence: CC BY 4.0.
+- Navarra, Spain: same dataset, publisher and licence as Álava.
+- Cartagena, Spain: same dataset, publisher and licence as Álava.
+
+## Identity
+
+- Not chosen yet. Three ideas are waiting for a decision.
+
+## For the portfolio
+
+- The question: does a sensor fault detector still work in a greenhouse it has never seen?
+- Five facilities: one in Antarctica, one in the Netherlands and three in Spain.
+- The go/no-go gates were fixed before seeing any result ([plan](docs/project-plan.md)).
+- Charts and tables come after the week 4 decision.
