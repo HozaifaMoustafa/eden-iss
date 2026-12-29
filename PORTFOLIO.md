@@ -16,11 +16,11 @@ updated: 2026-12-29
 - Six types of injected fault at three severities, and seven detectors (code and 41 passing tests, commit `e34319b`).
 - Early result: in unseen greenhouses, the best detector reaches a macro-F1 of 0.43. This is the mean over five facilities, each tested by a model trained on the other four (`results/summary.csv`, commit `b2977ce`).
 - Early result: that detector's false alarm rate is 8.0% on average against a 1% target, measured on windows without injected faults (`results/summary.csv`, commit `b2977ce`).
-- Early result: four of the five gates pass (`results/gates.csv`, commit `b2977ce`). The fifth, novelty, is not checked yet.
+- Early result: four of the five gates pass (`results/gates.csv`, commit `b2977ce`). The fifth, novelty, is still open.
 
 ## Now
 
-- Week 4 decision: read the closest papers and search Scopus or Google Scholar, then decide whether to continue.
+- Week 4 decision: a Google Scholar search found no paper that already does this ([notes](docs/novelty-search.md)). Four papers still have to be checked before deciding whether to continue.
 
 ## Next
 

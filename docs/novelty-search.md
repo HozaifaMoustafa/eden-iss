@@ -1,0 +1,46 @@
+# Novelty search for gate G5
+
+29 December 2026. Gate G5 asks whether a paper already tests agricultural sensor fault detection on an unseen facility.
+
+**Status: open.** No such paper was found in about 120 Google Scholar results. Four papers still have to be checked before the gate can close: two in full, and two for how they validate.
+
+## What was searched
+
+Google Scholar, first three pages of each query, about ten results per page. Scopus and Web of Science were not searched.
+
+| # | Query | Years |
+|---|---|---|
+| 1 | `greenhouse sensor fault detection ("cross-facility" OR "unseen greenhouse" OR "transfer learning" OR "domain adaptation")` | 2019 on |
+| 2 | `agriculture sensor ("fault detection" OR "anomaly detection") ("leave-one-site-out" OR "cross-site" OR "unseen site")` | 2019 on |
+| 3 | `("vertical farm" OR "plant factory" OR "controlled environment agriculture") sensor ("fault detection" OR "anomaly detection")` | 2019 on |
+| 4 | `"Shekarian" greenhouse sensor fault` | any |
+
+Results were screened by title and snippet. The closest ones were then looked up. **None of the papers below was read in full, except Lamhour et al. (IJPHM).** "Abstract" means the publisher's abstract was read. "Summary" means only a search engine's summary was read, which can be wrong.
+
+## Must be read before closing the gate
+
+| Paper | What is known | Basis | What to check |
+|---|---|---|---|
+| [Choe and Lee 2025](https://doi.org/10.3390/app152312843), open access | Sensors and actuators from three commercial greenhouse sites, two years, split by time | Summary | Is any model tested on a site that was not in training? |
+| [Shekarian et al. 2024](https://doi.org/10.1016/j.compag.2024.109198), paywalled | Predicts each sensor from the others with a 1D CNN | Summary | Number of greenhouses, and whether one was held out |
+
+## Close, and to be cited
+
+| Paper | What it does | Basis | Why it does not close the gap, as far as known |
+|---|---|---|---|
+| [Lamhour et al. 2026, IJPHM](https://papers.phmsociety.org/index.php/ijphm/article/download/5171/3048) | Fault injection, detection and repair | Full text | One greenhouse |
+| [Rahman et al. 2026](https://doi.org/10.3390/agronomy16202046) | Two-layer signal validation | Abstract | One small vertical farm, 10 days |
+| [Ali et al. 2026](https://doi.org/10.3390/agriculture16232608) | Classifies normal, drift, spike and failure; macro-F1 0.624 | Abstract | One lab-scale vertical farm. Asks for validation on natural faults |
+| [Shu and Yang 2026](https://doi.org/10.3390/fi18040205) | CNN-LSTM with an extreme-value threshold | Abstract | The abstract mentions no second site |
+| [DriftWatch-CEA 2025](https://doi.org/10.1109/time-e68804.2025.11512866) | Drift detection from agreement between nodes | Summary | One container farm with 27 nodes |
+| [Pita et al. 2021](https://doi.org/10.1109/ropec53248.2021.9668013) | Greenhouse faults with deep learning and computer vision. The Scholar snippet mentions transfer learning to a new dataset | Summary | Appears to be simulation. Unseen-site testing not confirmed |
+| [Jeong et al. 2026](https://doi.org/10.1109/icaiic68212.2026.11454230) | Image and sensor fusion. The Scholar snippet mentions cross-facility analysis | Summary | Appears to be a design proposal without experiments |
+
+## Not resolved
+
+Only titles and snippets were seen for these. Their snippets mention cross-site validation, but for soil moisture, not greenhouse climate:
+
+- [Abdullah and Alduais 2026, comparative study](https://doi.org/10.1109/cspa68262.2026.11517729)
+- [Abdullah and Alduais 2026, leakage-safe evaluation](https://doi.org/10.1109/agreta71515.2026.11792392)
+
+If either one tests on an unseen site, G5 fails as written, because the gate says "agricultural", not "greenhouse".
