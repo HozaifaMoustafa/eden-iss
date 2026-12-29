@@ -2,7 +2,7 @@
 
 29 December 2026. Gate G5 asks whether a paper already tests agricultural sensor fault detection on an unseen facility.
 
-**Status: open.** No such paper was found in about 120 Google Scholar results. Choe and Lee 2025 was then read in full and does not close the gap. Three papers still have to be checked: one in full, and two for how they validate.
+**Status: open.** No such paper was found in about 120 Google Scholar results. Choe and Lee 2025 was then read in full and does not close the gap. Three papers still have to be checked. The abstract of Shekarian et al. 2024 shows no test on an unseen greenhouse, but its data and validation sections have not been read.
 
 ## What was searched
 
@@ -21,7 +21,7 @@ Results were screened by title and snippet. The closest ones were then looked up
 
 | Paper | What is known | Basis | What to check |
 |---|---|---|---|
-| [Shekarian et al. 2024](https://doi.org/10.1016/j.compag.2024.109198), paywalled | Predicts each sensor from the others with a 1D CNN | Summary | Number of greenhouses, and whether one was held out |
+| [Shekarian et al. 2024](https://doi.org/10.1016/j.compag.2024.109198), paywalled | Predicts each of six readings from the other sensors with 1D CNNs, to replace faulty ones. Describes one IoT platform and calls other agricultural environments a "potential" application. No unseen greenhouse is mentioned | Abstract and part of the introduction | The data and validation sections: number of greenhouses, and how the test data was split |
 
 ## Read in full: Choe and Lee 2025
 
