@@ -1,0 +1,91 @@
+detector,effect,metric,facility,value,low,high
+supervised,facility effect,f1,eden,0.2166,0.2006,0.2327
+supervised,facility effect,f1,agc4,0.0478,0.0404,0.0548
+supervised,facility effect,f1,alava,0.0913,0.0835,0.1
+supervised,facility effect,f1,navarra,0.121,0.1128,0.1285
+supervised,facility effect,f1,cartagena,0.1958,0.1782,0.2135
+supervised,facility effect,auc,eden,0.2331,0.222,0.2457
+supervised,facility effect,auc,agc4,0.0144,-0.0045,0.031
+supervised,facility effect,auc,alava,0.0291,0.0193,0.0408
+supervised,facility effect,auc,navarra,0.0419,0.0291,0.053
+supervised,facility effect,auc,cartagena,0.0692,0.0554,0.0806
+supervised,size effect,f1,eden,0.0198,0.0165,0.023
+supervised,size effect,f1,agc4,0.0716,0.0669,0.0767
+supervised,size effect,f1,alava,0.0822,0.076,0.0886
+supervised,size effect,f1,navarra,0.0908,0.0863,0.0953
+supervised,size effect,f1,cartagena,0.0373,0.0314,0.0435
+supervised,size effect,auc,eden,0.0291,0.0253,0.0333
+supervised,size effect,auc,agc4,0.0292,0.0259,0.0326
+supervised,size effect,auc,alava,0.035,0.0289,0.0417
+supervised,size effect,auc,navarra,0.0412,0.0347,0.0476
+supervised,size effect,auc,cartagena,0.0177,0.0134,0.022
+supervised,week 3 comparison,f1,eden,0.1969,0.1786,0.2138
+supervised,week 3 comparison,f1,agc4,-0.0238,-0.0315,-0.016
+supervised,week 3 comparison,f1,alava,0.0091,0.0006,0.0178
+supervised,week 3 comparison,f1,navarra,0.0302,0.0227,0.0372
+supervised,week 3 comparison,f1,cartagena,0.1585,0.1433,0.1747
+supervised,week 3 comparison,auc,eden,0.204,0.1934,0.2155
+supervised,week 3 comparison,auc,agc4,-0.0148,-0.0314,-0.0002
+supervised,week 3 comparison,auc,alava,-0.0059,-0.0158,0.005
+supervised,week 3 comparison,auc,navarra,0.0008,-0.0126,0.0126
+supervised,week 3 comparison,auc,cartagena,0.0515,0.0387,0.0625
+isolation_forest,facility effect,f1,eden,-0.0127,-0.0177,-0.0077
+isolation_forest,facility effect,f1,agc4,-0.0059,-0.0105,-0.0008
+isolation_forest,facility effect,f1,alava,0.0053,0.0005,0.0109
+isolation_forest,facility effect,f1,navarra,0.0862,0.0801,0.092
+isolation_forest,facility effect,f1,cartagena,0.0002,-0.0037,0.0038
+isolation_forest,facility effect,auc,eden,0.0762,0.0628,0.0895
+isolation_forest,facility effect,auc,agc4,0.0149,0.0051,0.0251
+isolation_forest,facility effect,auc,alava,0.027,0.0194,0.034
+isolation_forest,facility effect,auc,navarra,0.0932,0.0621,0.1269
+isolation_forest,facility effect,auc,cartagena,0.0449,0.0328,0.0598
+isolation_forest,size effect,f1,eden,0.0029,0.0013,0.0048
+isolation_forest,size effect,f1,agc4,-0.0071,-0.0087,-0.0056
+isolation_forest,size effect,f1,alava,-0.0012,-0.0026,0.0
+isolation_forest,size effect,f1,navarra,0.0021,0.0008,0.0034
+isolation_forest,size effect,f1,cartagena,-0.0017,-0.003,-0.0004
+isolation_forest,size effect,auc,eden,-0.0049,-0.0058,-0.0041
+isolation_forest,size effect,auc,agc4,-0.0012,-0.002,-0.0004
+isolation_forest,size effect,auc,alava,0.001,-0.0,0.0022
+isolation_forest,size effect,auc,navarra,0.003,0.0014,0.0049
+isolation_forest,size effect,auc,cartagena,0.0002,-0.0006,0.001
+isolation_forest,week 3 comparison,f1,eden,-0.0156,-0.021,-0.0104
+isolation_forest,week 3 comparison,f1,agc4,0.0011,-0.0038,0.0067
+isolation_forest,week 3 comparison,f1,alava,0.0066,0.0013,0.0128
+isolation_forest,week 3 comparison,f1,navarra,0.0841,0.0777,0.0901
+isolation_forest,week 3 comparison,f1,cartagena,0.0019,-0.0018,0.0056
+isolation_forest,week 3 comparison,auc,eden,0.0811,0.0679,0.0947
+isolation_forest,week 3 comparison,auc,agc4,0.0162,0.0067,0.0261
+isolation_forest,week 3 comparison,auc,alava,0.026,0.0174,0.0336
+isolation_forest,week 3 comparison,auc,navarra,0.0902,0.0589,0.1236
+isolation_forest,week 3 comparison,auc,cartagena,0.0447,0.0331,0.0593
+cross_sensor,facility effect,f1,eden,0.0159,0.0064,0.0251
+cross_sensor,facility effect,f1,agc4,0.0575,0.0459,0.0689
+cross_sensor,facility effect,f1,alava,0.0214,0.0067,0.0353
+cross_sensor,facility effect,f1,navarra,0.0379,0.0282,0.0475
+cross_sensor,facility effect,f1,cartagena,0.0207,0.0107,0.0312
+cross_sensor,facility effect,auc,eden,0.0935,0.0668,0.1214
+cross_sensor,facility effect,auc,agc4,0.1149,0.091,0.1374
+cross_sensor,facility effect,auc,alava,0.0555,0.0088,0.0999
+cross_sensor,facility effect,auc,navarra,0.0596,0.0416,0.076
+cross_sensor,facility effect,auc,cartagena,0.0921,0.0622,0.1227
+cross_sensor,size effect,f1,eden,-0.0081,-0.0142,-0.002
+cross_sensor,size effect,f1,agc4,0.0058,0.0003,0.0117
+cross_sensor,size effect,f1,alava,0.0049,0.0017,0.0081
+cross_sensor,size effect,f1,navarra,0.0072,0.0027,0.0122
+cross_sensor,size effect,f1,cartagena,-0.004,-0.0064,-0.0008
+cross_sensor,size effect,auc,eden,0.0224,0.007,0.0363
+cross_sensor,size effect,auc,agc4,0.0005,-0.0157,0.0167
+cross_sensor,size effect,auc,alava,0.0047,-0.0041,0.0144
+cross_sensor,size effect,auc,navarra,0.0122,0.0026,0.0225
+cross_sensor,size effect,auc,cartagena,-0.0007,-0.0175,0.016
+cross_sensor,week 3 comparison,f1,eden,0.024,0.0109,0.037
+cross_sensor,week 3 comparison,f1,agc4,0.0517,0.0396,0.0636
+cross_sensor,week 3 comparison,f1,alava,0.0165,0.0006,0.0316
+cross_sensor,week 3 comparison,f1,navarra,0.0307,0.0207,0.0402
+cross_sensor,week 3 comparison,f1,cartagena,0.0247,0.0139,0.0357
+cross_sensor,week 3 comparison,auc,eden,0.0711,0.0436,0.099
+cross_sensor,week 3 comparison,auc,agc4,0.1144,0.087,0.1401
+cross_sensor,week 3 comparison,auc,alava,0.0508,0.0062,0.0953
+cross_sensor,week 3 comparison,auc,navarra,0.0474,0.0292,0.0647
+cross_sensor,week 3 comparison,auc,cartagena,0.0928,0.0607,0.1255
