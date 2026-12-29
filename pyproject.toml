@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ceafaults"
+version = "0.1.0"
+description = "Cross-facility benchmark for greenhouse sensor fault detection"
+authors = [{ name = "Hozaifa Moustafa" }]
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas>=2.0", "pyarrow", "scikit-learn", "lightgbm", "matplotlib"]
+
+[project.optional-dependencies]
+deep = ["torch"]
+dev = ["pytest", "ruff"]
+
+[project.urls]
+Portfolio = "https://hozaifamoustafa.vercel.app"
+Repository = "https://github.com/HozaifaMoustafa/eden-iss"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B905"]
