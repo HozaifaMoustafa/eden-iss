@@ -18,6 +18,7 @@ updated: 2026-12-29
 - Early result: that detector's false alarm rate is 8.0% on average against a 1% target, measured on windows without injected faults (`results/summary.csv`, commit `b2977ce`).
 - Early result: four of the five gates pass (`results/gates.csv`, commit `b2977ce`). The fifth, novelty, is still open.
 - Early result: at equal training size, moving to an unseen greenhouse costs the best detector 0.135 macro-F1 on average, and four times more data from other greenhouses gives back 0.060. Measured at 1% false alarms, five repeats, five facilities (`results/training_size_effects.csv`, commit `3d6c1ea`).
+- Early result: 32 days of data from the new greenhouse were not enough. The planned method reached a mean macro-F1 of 0.315, against 0.301 without those days and 0.375 for a detector trained on the greenhouse's own past. Measured at 1% false alarms, five repeats, five facilities (`results/adaptation.csv` and `results/training_size.csv`, commit `58dc226`).
 
 ## Now
 
@@ -26,7 +27,7 @@ updated: 2026-12-29
 
 ## Next
 
-- Adapting with a few days of data from the new greenhouse, then foundation models.
+- Foundation models, and confirming whether simply adding the new days to the training data helps.
 - Candidates for real faults.
 - Paper draft, a frozen release, then a Streamlit demo.
 
