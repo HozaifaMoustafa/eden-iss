@@ -2,7 +2,7 @@
 
 29 December 2026. Gate G5 asks whether a paper already tests agricultural sensor fault detection on an unseen facility.
 
-**Status: open.** No such paper was found in about 120 Google Scholar results. Four papers still have to be checked before the gate can close: two in full, and two for how they validate.
+**Status: open.** No such paper was found in about 120 Google Scholar results. Choe and Lee 2025 was then read in full and does not close the gap. Three papers still have to be checked: one in full, and two for how they validate.
 
 ## What was searched
 
@@ -15,14 +15,23 @@ Google Scholar, first three pages of each query, about ten results per page. Sco
 | 3 | `("vertical farm" OR "plant factory" OR "controlled environment agriculture") sensor ("fault detection" OR "anomaly detection")` | 2019 on |
 | 4 | `"Shekarian" greenhouse sensor fault` | any |
 
-Results were screened by title and snippet. The closest ones were then looked up. **None of the papers below was read in full, except Lamhour et al. (IJPHM).** "Abstract" means the publisher's abstract was read. "Summary" means only a search engine's summary was read, which can be wrong.
+Results were screened by title and snippet. The closest ones were then looked up. **None of the papers below was read in full, except Lamhour et al. (IJPHM) and Choe and Lee.** "Abstract" means the publisher's abstract was read. "Summary" means only a search engine's summary was read, which can be wrong.
 
 ## Must be read before closing the gate
 
 | Paper | What is known | Basis | What to check |
 |---|---|---|---|
-| [Choe and Lee 2025](https://doi.org/10.3390/app152312843), open access | Sensors and actuators from three commercial greenhouse sites, two years, split by time | Summary | Is any model tested on a site that was not in training? |
 | [Shekarian et al. 2024](https://doi.org/10.1016/j.compag.2024.109198), paywalled | Predicts each sensor from the others with a 1D CNN | Summary | Number of greenhouses, and whether one was held out |
+
+## Read in full: Choe and Lee 2025
+
+[Artificial Intelligence-Based Anomaly Detection Technology for Equipment Condition Monitoring in Smart Farms](https://doi.org/10.3390/app152312843), Applied Sciences 15(23), 12843.
+
+- **It does not test on an unseen site.** Data comes from three commercial greenhouse sites (p. 13), but the only split described is by time: 70% training, 15% validation, 15% test (p. 32). No result is reported per site.
+- **It names the problem without measuring it:** "the performance of pre-trained models may not transfer perfectly" (p. 38). Its limitations restrict the results to the devices and Korean greenhouses studied (p. 43).
+- **It reports no precision, recall or F1 for sensor faults**, although they are listed as metrics (p. 32).
+- **It is useful as motivation:** its table of 1,536 farms lists erroneous humidity data for 672 of them, about 43% (p. 9).
+- **It has real sensor replacements**, which this project lacks. The data is not public. The paper says it is available on request, subject to confidentiality.
 
 ## Close, and to be cited
 
