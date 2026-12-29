@@ -2,7 +2,7 @@
 
 29 December 2026. Gate G5 asks whether a paper already tests agricultural sensor fault detection on an unseen facility.
 
-**Status: open.** No such paper was found in about 120 Google Scholar results. Choe and Lee 2025 was then read in full and does not close the gap. Three papers still have to be checked. The abstract of Shekarian et al. 2024 shows no test on an unseen greenhouse, but its data and validation sections have not been read.
+**Status: open.** No such paper was found in about 120 Google Scholar results. Choe and Lee 2025 was then read in full and does not close the gap. Two papers still have to be checked. The abstract of Shekarian et al. 2024 shows no test on an unseen greenhouse, but its data and validation sections have not been read.
 
 ## What was searched
 
@@ -44,12 +44,10 @@ Results were screened by title and snippet. The closest ones were then looked up
 | [DriftWatch-CEA 2025](https://doi.org/10.1109/time-e68804.2025.11512866) | Drift detection from agreement between nodes | Summary | One container farm with 27 nodes |
 | [Pita et al. 2021](https://doi.org/10.1109/ropec53248.2021.9668013) | Greenhouse faults with deep learning and computer vision. The Scholar snippet mentions transfer learning to a new dataset | Summary | Appears to be simulation. Unseen-site testing not confirmed |
 | [Jeong et al. 2026](https://doi.org/10.1109/icaiic68212.2026.11454230) | Image and sensor fusion. The Scholar snippet mentions cross-facility analysis | Summary | Appears to be a design proposal without experiments |
+| [Abdullah and Alduais 2026, comparative study](https://doi.org/10.1109/cspa68262.2026.11517729) | Seven models for soil moisture anomalies | Abstract | One public dataset and a stratified split. Anomalies are moisture values outside a band, not sensor faults |
 
 ## Not resolved
 
-Only titles and snippets were seen for these. Their snippets mention cross-site validation, but for soil moisture, not greenhouse climate:
+[Abdullah and Alduais 2026, leakage-safe evaluation](https://doi.org/10.1109/agreta71515.2026.11792392): only the title and snippet were seen. The snippet mentions cross-site validation, for soil moisture rather than greenhouse climate.
 
-- [Abdullah and Alduais 2026, comparative study](https://doi.org/10.1109/cspa68262.2026.11517729)
-- [Abdullah and Alduais 2026, leakage-safe evaluation](https://doi.org/10.1109/agreta71515.2026.11792392)
-
-If either one tests on an unseen site, G5 fails as written, because the gate says "agricultural", not "greenhouse".
+If it tests sensor fault detection on an unseen site, G5 fails as written, because the gate says "agricultural", not "greenhouse".
