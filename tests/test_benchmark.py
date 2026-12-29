@@ -143,3 +143,27 @@ def test_slow_drift_keeps_repeated_readings():
     clean = np.full(WINDOW, 20.0)
     x, label = inject(clean, "temp", "drift", 0, np.random.default_rng(0))
     assert (np.diff(x[label]) == 0).mean() > 0.9
+
+
+def test_equal_weights_change_nothing_and_unequal_weights_do(windows):
+    fit = detectors.Supervised().fit
+    x, partner = windows.values["temp"], windows.values["rh"]
+    plain, equal, skewed = (
+        fit(windows, "temp", 0, 1, w).score(x, partner, windows.hour)
+        for w in (None, np.ones(6), np.array([1, 1, 1, 1, 1, 30.0]))
+    )
+    assert np.array_equal(plain, equal)
+    assert not np.array_equal(plain, skewed)
+
+
+def test_uncapped_cut_keeps_the_same_split():
+    time = pd.date_range("2024-01-01", periods=WINDOW * 100, freq=FREQ)
+    rng = np.random.default_rng(0)
+    tidy = pd.DataFrame(
+        {"time": time, "unit": "a", "temp": rng.normal(20, 1, len(time)), "rh": rng.normal(60, 1, len(time))}
+    )
+    capped, full = cut(tidy, max_train=20), cut(tidy, max_train=10**6)
+    assert len(capped["fit"]) + len(capped["calibration"]) == 20
+    assert len(full["fit"]) + len(full["calibration"]) > 50
+    assert np.array_equal(capped["test"].start, full["test"].start)
+    assert full["fit"].start.max() < full["test"].start.min()

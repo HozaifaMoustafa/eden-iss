@@ -59,7 +59,7 @@ def _spread(count: int, limit: int) -> np.ndarray:
     )
 
 
-def cut(tidy: pd.DataFrame) -> dict:
+def cut(tidy: pd.DataFrame, max_train: int = MAX_TRAIN_WINDOWS) -> dict:
     """Return {'fit', 'calibration', 'test'} windows for one facility.
 
     The split date is shared by all units, so units recorded side by side cannot leak across it.
@@ -82,7 +82,7 @@ def cut(tidy: pd.DataFrame) -> dict:
             hour = np.asarray(times[piece].hour + times[piece].minute / 60)
             rows.append((unit, first, last < split, data[piece], hour))
     out = {}
-    for name, wanted, limit in (("train", True, MAX_TRAIN_WINDOWS), ("test", False, MAX_TEST_WINDOWS)):
+    for name, wanted, limit in (("train", True, max_train), ("test", False, MAX_TEST_WINDOWS)):
         chosen = sorted((r for r in rows if r[2] == wanted), key=lambda r: (r[1], r[0]))
         chosen = [chosen[i] for i in _spread(len(chosen), limit)]
         stack = np.stack([r[3] for r in chosen])

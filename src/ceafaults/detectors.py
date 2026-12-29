@@ -106,13 +106,16 @@ class Supervised:
     def features(x, partner):
         return stack({**own_features(x), **partner_features(partner)})
 
-    def fit(self, windows, channel, seed, threads=1):
+    def fit(self, windows, channel, seed, threads=1, weights=None):
+        """`weights` optionally gives one weight per training window."""
         scenarios = make_scenarios(windows, channel, seed + 1, severities=None)
         keep = scenarios["fault"] != self.exclude
         x, label, index = (scenarios[k][keep] for k in ("x", "label", "window"))
         features = self.features(x, windows.values[PARTNER[channel]][index])[:, ::3]
         self.model = lgb.LGBMClassifier(**LGB_PARAMS, random_state=seed, n_jobs=threads)
-        self.model.fit(features.reshape(-1, features.shape[-1]), label[:, CONTEXT:][:, ::3].ravel())
+        weight = None if weights is None else np.repeat(weights[index], features.shape[1])
+        target = label[:, CONTEXT:][:, ::3].ravel()
+        self.model.fit(features.reshape(-1, features.shape[-1]), target, sample_weight=weight)
         return self
 
     def score(self, x, partner, hour):
