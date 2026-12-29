@@ -1,6 +1,6 @@
 # Space agriculture and controlled environment agriculture (CEA): field map and project choice
 
-Research date: 28 December 2026
+Research date: 28 December 2026. Updated 29 December 2026 with a wider competitor search and a third data source.
 
 **How to read this report**
 
@@ -22,7 +22,9 @@ Why this one:
 
 1. The closest published paper studied **one greenhouse for 34 days** and states that generalization to other farms, sensor models, seasons or climates "is not demonstrated" ([IJPHM 2026](https://papers.phmsociety.org/index.php/ijphm/article/download/5171/3048)) ✅
 2. The EDEN ISS data has quality problems that its dataset page does not mention (section 2.1) 🔬
-3. All the time series needed total about 64 MB of downloads, so a laptop is enough 🔬
+3. The time series needed total about 165 MB of downloads, so a free cloud CPU is enough 🔬
+
+The current plan is in [project-plan.md](project-plan.md) and the first results are in [weeks-1-to-3-results.md](weeks-1-to-3-results.md).
 
 ---
 
@@ -71,6 +73,7 @@ These names come from author affiliations in the sources I opened, so the list i
 | [AGC 3, online-phase images](https://data.4tu.nl/articles/_/15023088) ✅ | 388 RGB and 388 depth images | 886 MB | Image ground truth | CC BY 4.0 | Images only, and few of them |
 | [AGC 4, dwarf tomato, 2024](https://data.4tu.nl/datasets/fa102772-32db-4b30-bace-12f2016722ce) ✅ | Climate, control and weather every 5 minutes, plus RGBD images | 6 MB time series, 31 GB images | Manual harvest data | CC BY 4.0 | 6–14% missing values in the compartment files 🔬 |
 | [AGC 4, pre-trial](https://data.4tu.nl/datasets/e1ee9de9-6ce9-4502-a37c-34b5b1372bed) ✅ | 479 individually imaged plants, plus climate | 12 GB | Height, fresh weight, leaf area, red fruit count | CC BY 4.0 | One compartment, two months |
+| [Commercial greenhouses in Spain](https://doi.org/10.5281/zenodo.21037153) ✅ ([paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC13718677)) | Climate, set points, actuators and weather from 3 sites and 6 compartments, about 1-minute raw data, 2021–2026 | 124 MB | None | CC BY 4.0 | The logger writes only when a value changes, see section 2.2 |
 | [NASA OSDR](https://osdr.nasa.gov/bio/repo) ✅ | Mostly gene expression. The term "plant" returns 81 studies: about 58 on plants, and most of the rest on microbes 🔬 | Varies widely | Flight or ground, and experimental factors | "No restrictions", per the [AWS registry](https://github.com/awslabs/open-data-registry/blob/main/datasets/nasa-osdr.yaml) | Mostly Arabidopsis, small samples, hardware effects |
 | [PlantVillage](https://github.com/spMohanty/PlantVillage-Dataset) ✅ | 54,306 images, 14 crops, 26 diseases | Not checked | Disease class | ❓ None found in the README, and no LICENSE file at the root | Lab images, background bias |
 | [PlantDoc](https://github.com/pratikkayal/PlantDoc-Dataset) ✅ | 2,598 images, 13 plant species | Not checked | Disease class; a separate object-detection version exists | CC BY 4.0 | Images scraped from the internet |
@@ -91,6 +94,13 @@ I downloaded and profiled all 97 files. The dataset page mentions none of the fo
 
 This matters because a model will either learn the freezes as normal or flag them as anomalies with no known cause. A keyword search of the original paper's text found no description of gap filling.
 
+### 2.2 Problems I found in the Spanish greenhouse data 🔬
+
+- **Most missing humidity is not missing.** Consecutive logged values are almost never equal, so the logger appears to write a value only when it changes. Long humidity gaps come mostly after a 100% reading. In Cartagena compartment 0, 60% of the processed humidity series is missing, and for 95% of those slots the last logged value was 99% or higher. Dropping these rows removes the most humid nights.
+- **The paired indoor temperature series in Cartagena are one sensor logged twice.** Simultaneous readings agree in more than 99.9% of cases, so they give no independent check.
+- **The processed files have outliers removed**, so fault detection should start from the raw files.
+- **Outdoor humidity for Navarra is not a sensor.** The paper says it comes from the Open-Meteo weather API.
+
 ---
 
 ## 3. What has been done, and the open gaps
@@ -98,7 +108,8 @@ This matters because a model will either learn the freezes as normal or flag the
 ### EDEN ISS
 - ✅ [Rewicki 2024](https://arxiv.org/abs/2406.09825): two unsupervised methods (MDI and DAMP), then clustering into anomaly types, with [open code](https://gitlab.com/dlr-dw/unraveling-anomalies-in-time). The authors leave root-cause analysis to future research.
 - ✅ [Rewicki 2025](https://arxiv.org/abs/2501.07172): a measure for choosing the number of anomaly classes, tested on **synthetic** data that resembles EDEN ISS lamp temperatures.
-- ❓ Search results pointed to a 2021 thesis on a digital twin of the greenhouse, hosted by DLR. I could not open it. Check it before starting any digital twin idea.
+- 📄 [Steinert 2021](https://elib.dlr.de/147565/): a bachelor thesis on a digital twin of the greenhouse that forecasts the sensors 24 hours ahead. The PDF is restricted to DLR.
+- [Nordmann 2024](https://elib.dlr.de/207227/1/Master_Thesis_Nordmann.pdf): a master thesis on plant stress detection from EDEN ISS images. I read the abstract and searched the text.
 - **Gaps 💡**: quantitative evaluation, root causes, forecasting, and comparison with other facilities.
 
 ### Autonomous Greenhouse Challenge
@@ -124,7 +135,7 @@ This matters because a model will either learn the freezes as normal or flag the
 
 | You can | You cannot | Way around it |
 |---|---|---|
-| Process all the time series on a laptop | Test control in a real greenhouse | Use a simulator such as GreenLight, or evaluate offline |
+| Process all the time series on a free cloud CPU | Test control in a real greenhouse | Use a simulator such as GreenLight, or evaluate offline |
 | Inject synthetic faults and measure detection precisely | Confirm that a natural anomaly was a real fault | Report injected faults separately, and call natural ones "candidates" |
 | Run pretrained foundation models on a free GPU | Train a large model from scratch | Use zero-shot or light fine-tuning |
 | Analyze ready-made OSDR counts tables | Process hundreds of GB of raw sequencing data | Use the processed GeneLab files |
@@ -148,13 +159,11 @@ Scores are out of 5, and all are my own estimates 💡.
 
 | # | Idea | Novelty | Feasibility | Portfolio | Total |
 |---|---|---|---|---|---|
-| **1** | **Cross-facility sensor fault benchmark (EDEN ISS + AGC)** | 4 | 5 | 5 | **14** |
+| **1** | **Cross-facility sensor fault benchmark (EDEN ISS + AGC + Spain)** | 4 | 5 | 5 | **14** |
 | 2 | Zero-shot forecasting of greenhouse climate with time series foundation models, against simple baselines | 4 | 5 | 4 | 13 |
-| 3 | Virtual sensors: predict one sensor from the others as a backup when it fails, with uncertainty | 3 | 5 | 4 | 12 |
+| 3 | Virtual sensors: predict one sensor from the others as a backup when it fails, with uncertainty | 2 | 5 | 4 | 11 |
 | 4 | OSDR: does a flight-versus-ground classifier generalize to an unseen study? | 3 | 3 | 4 | 10 |
 | 5 | Disease images under LED light and CEA conditions | 2 | 3 | 3 | 8 |
-
-Ideas 2 and 3 can become parts of idea 1.
 
 ### The prior-work search I ran
 
@@ -192,25 +201,21 @@ I injected three fault types, each lasting 12 hours, into 10 randomly chosen EDE
 
 The task is not already solved, and the more complex method did not always win. This was a quick test on one subsystem with uncleaned data, so do not use the numbers as results.
 
-### Three-month plan, about 8 to 10 hours a week 💡
+### Wider competitor search, 29 December 2026
 
-| Week | Work | Output |
-|---|---|---|
-| 1 (from 4 January) | Read the two core papers and widen the prior-work search | One page: question and hypotheses |
-| 2–3 | Pipeline for EDEN ISS and AGC 1, 2 and 4, with a shared schema and tests | Parquet and DuckDB |
-| 4 | Data quality report and gap masks | First published article |
-| 5–6 | Fault injection library: bias, drift, stuck, spike and dropout at several severities | Benchmark data |
-| 7–8 | Baselines: rules, seasonal difference, Ridge, Isolation Forest, LightGBM | Within-facility results table, and the IAC abstract |
-| 9 | Cross-facility tests and one foundation model | **The main result** |
-| 10 | Bootstrap confidence intervals and ablations | Final figures |
-| 11 | Dashboard, API and Docker | Working demo |
-| 12 (to 28 March) | Write up, and publish the data on Zenodo | Preprint and repository |
+| Work | Read | Threat to idea 1 | Threat to idea 3 |
+|---|---|---|---|
+| [Lamhour et al. 2026](https://papers.phmsociety.org/index.php/ijphm/article/download/5171/3048) | ✅ Full paper | High: fault injection and repair, but one greenhouse | Low |
+| [Shekarian et al. 2024](https://doi.org/10.1016/j.compag.2024.109198) | ❓ Paywalled, known only through the paper above | High until read | High |
+| [Munser et al. 2026](https://doi.org/10.1016/j.jprocont.2025.103607) | ❓ Search summary only | Medium: model-based, one small vertical farm | Low |
+| [Sensor validation in underground stations, 2026](https://doi.org/10.1016/j.tust.2025.107299) | ❓ Search summary only | Medium: transfers between stations, but for air quality | Low |
+| [HVAC fault detection thesis, 2026](https://github.com/hdpatel9206-web/hvac-ahu-dashboard) | README only | Useful precedent: macro-F1 falls from 0.99 to 0.33 in a new building | None |
+| [MuViS-C, 2026](https://arxiv.org/abs/2609.18396) | ✅ Main text | Low: tests robustness, not detection, and no agriculture | Very high: ten failure modes on nine datasets |
+| [Physics-informed greenhouse reconstruction, 2026](https://arxiv.org/abs/2605.02524) | Parts | Low | Medium: one greenhouse |
 
-**Decision points:**
+I still found no work that tests agricultural sensor fault detection on an unseen facility. Scopus, Web of Science and Google Scholar remain unsearched.
 
-- If week 1 finds a paper that already ran this test, switch to idea 2 and keep the same pipeline.
-- If the facilities share few sensors, limit the comparison to temperature, humidity, CO2 and PAR. EDEN ISS and AGC 4 both have all four 🔬
-- If transfer fails, that is still publishable, provided the baselines are sound.
+Ideas 2 and 3 will be separate projects in separate repositories. The working plan for idea 1, including its go/no-go gates, is in [project-plan.md](project-plan.md).
 
 ---
 
@@ -221,7 +226,7 @@ All dates in this table come from the official pages ✅
 | Venue | Deadline | Fit 💡 |
 |---|---|---|
 | [IAC 2027](https://www.iafastro.org/assets/files/events/iac/2027/IAC2027_Call_for_papers.pdf), Poznań, session A1.7 Life Support | 400-word abstract: **28 February 2027** (23:59 CET) | **Best fit**, and early results are enough. Budget for travel |
-| [ECML PKDD 2027, ADS track](https://ecmlpkdd.org/2027/submissions-ads-track/) | Abstract 5 March, paper **12 March 2027** | Possible but tight. The plan would need to run about two weeks faster |
+| [ECML PKDD 2027, ADS track](https://ecmlpkdd.org/2027/submissions-ads-track/) | Abstract 5 March, paper **12 March 2027** | Possible but tight |
 | [ECML PKDD 2027, Journal Track](https://ecmlpkdd.org/2027/submissions-journal-track/) | 31 January 2027 | Too early |
 | [KDD 2027, Datasets & Benchmarks](https://kdd2027.kdd.org/datasets-and-benchmarks-track-call-for-papers/) | Abstract 18 January, paper 25 January 2027 | Right topic, too early. Wait for the next cycle |
 | [KDD 2027, ADS](https://kdd2027.kdd.org/applied-data-science-ads-track-call-for-papers/) | Same dates | No: it requires a deployed system, with few exceptions |

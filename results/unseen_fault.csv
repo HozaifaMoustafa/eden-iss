@@ -1,0 +1,13 @@
+,,f1,f1,f1,f1,f1,f1,auc,auc,auc,auc,auc,auc
+fault,,bias,drift,noise,quasi_stuck,spike,stuck,bias,drift,noise,quasi_stuck,spike,stuck
+detector,setting,,,,,,,,,,,,
+supervised,lofo,0.235,0.115,0.329,0.575,0.606,0.715,0.687,0.583,0.724,0.816,0.915,0.884
+supervised,lofo_matched,0.089,0.032,0.197,0.434,0.47,0.614,0.687,0.583,0.724,0.816,0.915,0.884
+supervised,lofo_recal,0.09,0.031,0.186,0.427,0.457,0.619,0.687,0.583,0.724,0.816,0.915,0.884
+supervised,within,0.221,0.145,0.278,0.564,0.611,0.743,0.732,0.649,0.785,0.859,0.961,0.91
+supervised,within_matched,0.169,0.102,0.194,0.517,0.572,0.733,0.732,0.649,0.785,0.859,0.961,0.91
+supervised_unseen_fault,lofo,0.185,0.1,0.024,0.19,0.201,0.339,0.631,0.577,0.347,0.581,0.831,0.628
+supervised_unseen_fault,lofo_matched,0.073,0.03,0.011,0.13,0.151,0.231,0.631,0.577,0.347,0.581,0.831,0.628
+supervised_unseen_fault,lofo_recal,0.067,0.026,0.011,0.12,0.142,0.228,0.631,0.577,0.347,0.581,0.831,0.628
+supervised_unseen_fault,within,0.189,0.12,0.015,0.151,0.183,0.427,0.663,0.631,0.41,0.614,0.91,0.712
+supervised_unseen_fault,within_matched,0.126,0.087,0.008,0.122,0.146,0.408,0.663,0.631,0.41,0.614,0.91,0.712

@@ -1,0 +1,6 @@
+facility,test,fit,calibration,fit_temp_mean,fit_temp_daily_sd,fit_rh_mean,fit_rh_daily_sd,test_temp_mean,test_temp_daily_sd,test_rh_mean,test_rh_daily_sd
+eden,40,48,12,22.1,1.26,60.9,2.16,23.1,1.36,56.7,1.72
+agc4,31,48,12,21.0,2.22,79.8,7.3,20.1,1.99,81.6,5.67
+alava,40,48,12,19.6,3.55,59.6,12.79,19.6,4.37,63.1,13.89
+navarra,40,48,12,19.5,5.98,65.4,17.95,21.0,5.62,65.6,17.86
+cartagena,33,39,9,17.6,4.9,88.6,11.78,18.0,4.75,88.8,10.4

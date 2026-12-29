@@ -73,4 +73,7 @@ This repository is for this project only. Zero-shot forecasting and virtual sens
 
 ## Changes after seeing results
 
-None yet.
+1. **Rounding fix (29 December 2026).** The first run showed drift being detected more easily than bias, which made no sense. The injected drift and noise broke the sensors' rounding: consecutive equal readings make up 4–42% of clean data but were almost absent inside injected drift. The supervised model could therefore recognize the injection itself. All values, clean and faulty, are now rounded to one grid (0.1 °C, 0.5 % RH) and everything was rerun. The gates did not change.
+2. **Extra comparison at a matched false alarm rate.** F1 at different false alarm rates is not a fair comparison, so the results also give F1 with each threshold set to exactly 1% on the clean test windows. This cannot be used in practice and does not enter the gates.
+3. **Wider intervals.** Compartments of one site recorded on the same days are not independent. Intervals that resample recording periods are reported next to the planned ones.
+4. **Longer autoencoder training.** At 15 epochs the LSTM autoencoder was undertrained: reconstruction error 0.033 against 0.008 at 60 epochs on Navarra temperature. It now trains for 60 epochs.

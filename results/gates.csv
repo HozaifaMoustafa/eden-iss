@@ -1,0 +1,6 @@
+gate,passed,evidence
+G1 data,True,"test windows: {'eden': 40, 'agc4': 31, 'alava': 40, 'navarra': 40, 'cartagena': 33}"
+G2 headroom,True,best lofo macro-F1: supervised 0.430
+G3 signal,True,"facilities with a gap whose interval excludes 0: {'cross_sensor': 5, 'isolation_forest': 5, 'lstm_autoencoder': 5, 'supervised': 4}; facilities with FPR off by 2x or more: {'cross_sensor': 4, 'isolation_forest': 4, 'lstm_autoencoder': 3, 'supervised': 4}"
+G4 precision,True,"largest half-width 0.038 (resampling windows), 0.044 (resampling periods)"
+G5 novelty,manual,needs the paywalled papers and a Scopus or Scholar search

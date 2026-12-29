@@ -1,0 +1,11 @@
+setting,facility,fit_windows,f1,auc,fpr
+lofo_same_size,eden,48.0,0.31,0.632,0.212
+lofo_same_size_matched,eden,48.0,0.069,0.632,0.01
+lofo_same_size,agc4,48.0,0.342,0.793,0.016
+lofo_same_size_matched,agc4,48.0,0.346,0.793,0.01
+lofo_same_size,alava,48.0,0.369,0.768,0.02
+lofo_same_size_matched,alava,48.0,0.335,0.768,0.01
+lofo_same_size,navarra,48.0,0.38,0.75,0.058
+lofo_same_size_matched,navarra,48.0,0.25,0.75,0.01
+lofo_same_size,cartagena,48.0,0.378,0.734,0.081
+lofo_same_size_matched,cartagena,48.0,0.233,0.734,0.01
