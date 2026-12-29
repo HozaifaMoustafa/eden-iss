@@ -56,7 +56,8 @@ Early results, added after the run. The design above was committed first (`05121
 | `weighted` (main method) | 0.301 | 0.252 | 0.259 | 0.284 | 0.315 |
 | `pooled` | 0.301 | 0.316 | 0.320 | 0.328 | 0.341 |
 | `own_only` | | 0.075 | 0.108 | 0.155 | 0.199 |
-| 36 own windows, for reference | 0.375 | | | | |
+
+For reference, 36 own windows (144 days) spread over the facility's whole past give 0.375.
 
 Sources: [`adaptation.csv`](../results/adaptation.csv), [`training_size.csv`](../results/training_size.csv).
 
