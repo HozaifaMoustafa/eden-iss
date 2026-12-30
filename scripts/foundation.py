@@ -19,7 +19,6 @@ from ceafaults.config import CHANNELS, CONTEXT, FACILITIES, NOMINAL_FPR, PARTNER
 from ceafaults.detectors import LGB_PARAMS, DayDifference, LocalRidge, Supervised
 from ceafaults.evaluate import evaluate, evaluate_scores
 from ceafaults.faults import make_scenarios
-from ceafaults.features import stack
 from ceafaults.forecasts import forecast_features
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,7 +40,9 @@ def load(facility: str, part: str, channel: str) -> dict:
         pieces["faulty"] = (s["x"], partner[s["window"]], saved["faulty"])
     for name, (x, other, forecast) in pieces.items():
         extra = forecast_features(x, forecast, RESOLUTION[channel])
-        out[name] = np.concatenate([Supervised.features(x, other), stack(extra)], axis=-1)
+        out[name] = np.concatenate(
+            [Supervised.features(x, other), np.stack(list(extra.values()), axis=-1)], axis=-1
+        ).astype("float32")
         out[f"{name}_score"] = extra["forecast_score"]
     return out
 
