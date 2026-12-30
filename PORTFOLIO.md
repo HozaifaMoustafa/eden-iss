@@ -4,7 +4,7 @@ status: In research · since Apr 2025
 building: true
 summary: Greenhouse sensors drift, freeze and fail. If a fault detector learns on some greenhouses, does it still work in one it has never seen? This project tests that on public data from five facilities.
 stack: [Python, NumPy, pandas, PyArrow, scikit-learn, LightGBM, PyTorch, Matplotlib, pytest, Jupyter]
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 "Eden ISS" is a working title. This is an independent project, not part of DLR's EDEN ISS.
@@ -19,16 +19,18 @@ updated: 2026-12-29
 - Early result: four of the five gates pass (`results/gates.csv`, commit `b2977ce`). The fifth, novelty, is still open.
 - Early result: at equal training size, moving to an unseen greenhouse costs the best detector 0.135 macro-F1 on average, and four times more data from other greenhouses gives back 0.060. Measured at 1% false alarms, five repeats, five facilities (`results/training_size_effects.csv`, commit `3d6c1ea`).
 - Early result: 32 days of data from the new greenhouse were not enough. The planned method reached a mean macro-F1 of 0.315, against 0.301 without those days and 0.375 for a detector trained on the greenhouse's own past. Measured at 1% false alarms, five repeats, five facilities (`results/adaptation.csv` and `results/training_size.csv`, commit `58dc226`).
+- Early result: a pretrained forecasting model (Chronos-2, used without training) did not help in a useful way. Adding its forecasts to the best detector raised macro-F1 in unseen greenhouses from 0.304 to 0.308. Measured at 1% false alarms, five repeats, five facilities (`results/foundation.csv`, commit `03e1654`).
 
 ## Now
 
 - Week 4 decision: a Google Scholar search found no paper that already does this ([notes](docs/novelty-search.md)). One paper still has to be checked in full before the final decision. Its author has been asked.
-- Week 5 work has started while that answer is pending.
+- Labelling candidates for real faults: rules fixed first, then two people label separately ([rules](docs/real-faults.md)).
+- Conference abstract draft.
 
 ## Next
 
-- Foundation models, and confirming whether simply adding the new days to the training data helps.
-- Candidates for real faults.
+- Confirm whether simply adding the new days to the training data helps.
+- Test the detectors on the labelled real fault candidates.
 - Paper draft, a frozen release, then a Streamlit demo.
 
 ## Data sources
