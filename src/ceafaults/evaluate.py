@@ -40,18 +40,24 @@ def threshold_from(detector, windows, channel) -> float:
 def evaluate(detector, thresholds: dict, test, channel: str, scenarios: dict) -> tuple[list, list]:
     """`thresholds` maps a setting name to a threshold. Returns per-scenario and per-clean-window rows."""
     clean = _score_clean(detector, test, channel)
-    clean_sorted = np.sort(clean.ravel())
     index = scenarios["window"]
     scores = detector.score(scenarios["x"], test.values[PARTNER[channel]][index], test.hour[index])
+    return evaluate_scores(clean, scores, thresholds, scenarios, detector.binary)
+
+
+def evaluate_scores(clean, scores, thresholds: dict, scenarios: dict, binary: bool = False) -> tuple:
+    """`clean` has one row per test window and `scores` one row per scenario."""
+    clean_sorted = np.sort(clean.ravel())
+    index = scenarios["window"]
     labels = scenarios["label"][:, CONTEXT:]
     rows, alarms = [], []
-    if not detector.binary:
+    if not binary:
         # Not deployable: uses the test windows to compare detectors at exactly the same false alarm rate.
         first = next(iter(thresholds))
         thresholds = {**thresholds, f"{first}_matched": float(np.quantile(clean, 1 - NOMINAL_FPR))}
     for setting, threshold in thresholds.items():
         clean_flags = clean > threshold
-        for w in range(len(test)):
+        for w in range(len(clean)):
             alarms.append({"setting": setting, "window": w, "fpr": clean_flags[w].mean()})
         flags = scores > threshold
         for s in range(len(scores)):

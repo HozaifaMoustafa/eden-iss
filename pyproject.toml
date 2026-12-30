@@ -13,6 +13,7 @@ dependencies = ["numpy", "pandas>=2.0", "pyarrow", "scikit-learn", "lightgbm", "
 
 [project.optional-dependencies]
 deep = ["torch"]
+foundation = ["chronos-forecasting==3.0.0"]
 dev = ["pytest", "ruff"]
 
 [project.urls]

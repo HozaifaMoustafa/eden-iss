@@ -6,6 +6,7 @@ from ceafaults import detectors, features
 from ceafaults.config import CONTEXT, FAULTS, FREQ, LIMITS, PARTNER, RESOLUTION, SCORED, WINDOW
 from ceafaults.evaluate import auc_against, scenario_metrics
 from ceafaults.faults import inject, make_scenarios
+from ceafaults.forecasts import STEP, forecast_all, forecast_features
 from ceafaults.ingest import fill_unchanged, frozen_mask, mask_error_codes
 from ceafaults.windows import Windows, cut, to_grid
 
@@ -167,3 +168,29 @@ def test_uncapped_cut_keeps_the_same_split():
     assert len(full["fit"]) + len(full["calibration"]) > 50
     assert np.array_equal(capped["test"].start, full["test"].start)
     assert full["fit"].start.max() < full["test"].start.min()
+
+
+def test_forecasts_are_causal_and_reuse_only_identical_histories(windows):
+    def predict(history):  # depends on every reading of both channels
+        value = history[:, 0].sum(1) + 2 * history[:, 1].sum(1)
+        return np.tile(value[:, None, None], (1, STEP, 3))
+
+    clean, partner = windows.values["temp"], windows.values["rh"]
+    s = make_scenarios(windows, "temp", 0)
+    out_clean, out = forecast_all(predict, s["x"], partner, clean, s["window"], s["label"])
+    for i in range(0, len(s["x"]), 7):
+        for block in range(SCORED // STEP):
+            origin = CONTEXT + block * STEP
+            past = slice(origin - CONTEXT, origin)
+            history = np.stack([s["x"][i, past], partner[s["window"][i], past]])[None]
+            assert np.allclose(out[i, block * STEP : (block + 1) * STEP], predict(history)[0])
+    assert out_clean.shape == (len(clean), SCORED, 3)
+
+
+def test_forecast_features():
+    x = np.zeros((1, WINDOW))
+    x[0, CONTEXT + 20 :] = 3.0
+    forecast = np.tile([-0.5, 0.0, 0.5], (1, SCORED, 1))
+    f = forecast_features(x, forecast, 0.5)
+    assert np.allclose(f["forecast_error"][0, 20:], 3) and np.allclose(f["forecast_score"][0, 20:], 2)
+    assert np.isclose(f["forecast_mean"][0, 20], 2 / 12) and np.isclose(f["forecast_mean"][0, 31], 2)
