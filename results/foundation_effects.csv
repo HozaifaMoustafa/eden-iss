@@ -1,0 +1,61 @@
+comparison,metric,facility,value,low,high
+1a foundation - local_ridge,auc,eden,-0.1452,-0.1656,-0.1233
+1a foundation - local_ridge,auc,agc4,-0.1332,-0.1627,-0.102
+1a foundation - local_ridge,auc,alava,-0.1108,-0.1415,-0.0813
+1a foundation - local_ridge,auc,navarra,-0.1197,-0.1406,-0.0995
+1a foundation - local_ridge,auc,cartagena,-0.1205,-0.1433,-0.1
+1a foundation - local_ridge,f1,eden,-0.0269,-0.0583,0.0047
+1a foundation - local_ridge,f1,agc4,-0.0255,-0.0587,0.0079
+1a foundation - local_ridge,f1,alava,0.0369,0.0154,0.0578
+1a foundation - local_ridge,f1,navarra,-0.0227,-0.0456,0.0019
+1a foundation - local_ridge,f1,cartagena,0.0161,-0.0111,0.0414
+1b foundation - day_difference,auc,eden,-0.173,-0.1863,-0.1621
+1b foundation - day_difference,auc,agc4,-0.1713,-0.1881,-0.156
+1b foundation - day_difference,auc,alava,-0.1001,-0.1173,-0.0831
+1b foundation - day_difference,auc,navarra,-0.1054,-0.1258,-0.0862
+1b foundation - day_difference,auc,cartagena,-0.127,-0.1416,-0.1126
+1b foundation - day_difference,f1,eden,0.0437,0.0284,0.0588
+1b foundation - day_difference,f1,agc4,0.0523,0.0336,0.0703
+1b foundation - day_difference,f1,alava,0.0566,0.0442,0.0674
+1b foundation - day_difference,f1,navarra,0.0258,0.011,0.0395
+1b foundation - day_difference,f1,cartagena,0.0504,0.0356,0.0647
+2 foundation - supervised lofo,auc,eden,-0.0389,-0.0512,-0.0261
+2 foundation - supervised lofo,auc,agc4,-0.2711,-0.2836,-0.2569
+2 foundation - supervised lofo,auc,alava,-0.2497,-0.2601,-0.2384
+2 foundation - supervised lofo,auc,navarra,-0.2329,-0.2465,-0.2191
+2 foundation - supervised lofo,auc,cartagena,-0.1702,-0.1841,-0.1566
+2 foundation - supervised lofo,f1,eden,0.1128,0.0993,0.1263
+2 foundation - supervised lofo,f1,agc4,-0.2656,-0.2761,-0.2557
+2 foundation - supervised lofo,f1,alava,-0.2368,-0.2492,-0.224
+2 foundation - supervised lofo,f1,navarra,-0.2455,-0.2554,-0.2363
+2 foundation - supervised lofo,f1,cartagena,-0.0918,-0.1044,-0.0799
+"3 plus - supervised, lofo",auc,eden,-0.0004,-0.0012,0.0004
+"3 plus - supervised, lofo",auc,agc4,0.0016,0.0003,0.0031
+"3 plus - supervised, lofo",auc,alava,0.0015,0.0002,0.0027
+"3 plus - supervised, lofo",auc,navarra,0.0011,0.0003,0.0018
+"3 plus - supervised, lofo",auc,cartagena,0.0024,0.0009,0.0035
+"3 plus - supervised, lofo",f1,eden,0.0023,0.0007,0.0039
+"3 plus - supervised, lofo",f1,agc4,0.0041,0.0014,0.0068
+"3 plus - supervised, lofo",f1,alava,0.0092,0.0074,0.0112
+"3 plus - supervised, lofo",f1,navarra,0.0027,0.001,0.0043
+"3 plus - supervised, lofo",f1,cartagena,0.0038,0.0028,0.0048
+4 loss reduction,auc,eden,-0.0039,-0.0049,-0.0029
+4 loss reduction,auc,agc4,0.0008,-0.0007,0.0025
+4 loss reduction,auc,alava,-0.0009,-0.0025,0.0006
+4 loss reduction,auc,navarra,-0.0008,-0.0026,0.0007
+4 loss reduction,auc,cartagena,-0.0005,-0.0028,0.0017
+4 loss reduction,f1,eden,-0.0153,-0.0184,-0.0122
+4 loss reduction,f1,agc4,0.0028,-0.0,0.0056
+4 loss reduction,f1,alava,0.0033,0.0008,0.0061
+4 loss reduction,f1,navarra,-0.0105,-0.0133,-0.0079
+4 loss reduction,f1,cartagena,-0.0013,-0.0033,0.0008
+"plus - supervised, within",auc,eden,0.0035,0.0027,0.0043
+"plus - supervised, within",auc,agc4,0.0008,-0.0001,0.0018
+"plus - supervised, within",auc,alava,0.0024,0.0013,0.0035
+"plus - supervised, within",auc,navarra,0.0019,0.0005,0.0036
+"plus - supervised, within",auc,cartagena,0.0028,0.001,0.0048
+"plus - supervised, within",f1,eden,0.0176,0.015,0.0202
+"plus - supervised, within",f1,agc4,0.0013,-0.0006,0.0033
+"plus - supervised, within",f1,alava,0.0059,0.0045,0.0073
+"plus - supervised, within",f1,navarra,0.0132,0.0108,0.0157
+"plus - supervised, within",f1,cartagena,0.0051,0.0033,0.0069

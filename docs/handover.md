@@ -11,7 +11,7 @@ What the early results say so far:
 1. A detector loses accuracy in an unseen greenhouse, even with the same amount of training data ([training size](week-5-training-size.md)).
 2. Four times more data from other greenhouses gives back less than half of the loss.
 3. A month of data from the new greenhouse is not enough either ([adaptation](week-5-adaptation.md)).
-4. Whether a pretrained forecasting model helps is being tested ([design](week-5-foundation-model.md)).
+4. A pretrained forecasting model did not help in a useful way ([foundation model](week-5-foundation-model.md)).
 
 **The largest weakness:** all faults are injected. No result has been checked on real faults yet.
 

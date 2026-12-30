@@ -37,3 +37,50 @@ False alarms with thresholds from the training facilities are also reported. Int
 
 - The model's training data may include public greenhouse data. This cannot be ruled out.
 - One model and one setting are tested. A negative result is not a result about all foundation models.
+
+---
+
+# Results
+
+30 December 2026. **Early results, on injected faults.** The design above was not changed.
+
+## Short answer
+
+- **No rule was met.** As used here, the pretrained model neither replaces training on other greenhouses nor closes the gap.
+- Its features improve the trained detector in all five unseen greenhouses, but by 0.004 on average. That is too small to matter.
+
+| Macro-F1 at 1% false alarms | Mean | EDEN ISS | Bleiswijk | Álava | Navarra | Cartagena |
+|---|---|---|---|---|---|---|
+| `day_difference` | 0.113 | 0.170 | 0.114 | 0.063 | 0.113 | 0.103 |
+| `foundation` | 0.158 | 0.213 | 0.167 | 0.120 | 0.139 | 0.153 |
+| `local_ridge` | 0.163 | 0.240 | 0.192 | 0.083 | 0.162 | 0.137 |
+| `supervised`, unseen | 0.304 | 0.101 | 0.432 | 0.356 | 0.385 | 0.245 |
+| `supervised_plus`, unseen | 0.308 | 0.103 | 0.436 | 0.366 | 0.387 | 0.249 |
+| `supervised`, own past | 0.371 | 0.261 | 0.432 | 0.386 | 0.372 | 0.402 |
+| `supervised_plus`, own past | 0.379 | 0.279 | 0.433 | 0.392 | 0.385 | 0.407 |
+
+"Unseen" uses 144 windows from the other four facilities; "own past" uses 36. The two differ in training size, so their difference is not the pure effect of the facility.
+
+## The rules set before the run
+
+| Rule | Result |
+|---|---|
+| 1. Useful without training | **Not met.** Better than `day_difference` in 5 of 5 facilities, but better than `local_ridge` only in Álava |
+| 2. Can replace training on other greenhouses | **Not met.** Better only in EDEN ISS, worse in the other four |
+| 3. Its features help in an unseen greenhouse | **Not met.** Better in 5 of 5, but the mean gain is 0.004 and the rule asked for 0.02 |
+| 4. It narrows the gap | **Not met.** The gap is smaller only in Álava, larger in EDEN ISS and Navarra |
+
+## Seen after the run
+
+These were not planned comparisons. They are leads, not findings.
+
+- **Spikes:** `foundation` reaches 0.75 on spikes, against 0.47 for `supervised` in unseen facilities. It is weak on everything else: 0.02 to 0.09. Faulty readings stay in its history, so it may learn to expect a frozen or drifting sensor. This was not tested.
+- **False alarms:** with thresholds from the other facilities, `foundation` gives 1.0% on average and 1.9% at worst. `supervised` gives 8.3% and 23.7%. Its F1 is much lower, 0.157 against 0.424.
+
+## Limits
+
+- One model, one 2-hour step and one way to turn forecasts into a score were tried. Other settings may do better.
+- Intervals cover the choice of test windows, not the choice of facilities or settings.
+- Faults are injected.
+
+Sources: [`foundation.csv`](../results/foundation.csv), [`foundation_effects.csv`](../results/foundation_effects.csv), [`foundation_alarms.csv`](../results/foundation_alarms.csv). Results per fault are printed by `scripts/report_foundation.py`.
