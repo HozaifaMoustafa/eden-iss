@@ -8,6 +8,7 @@ Greenhouses rely on temperature and humidity sensors, and those sensors fail: th
 
 - **Stage:** in research, since April 2025. The aim is a scientific paper.
 - **Plan:** [docs/project-plan.md](docs/project-plan.md). Its go/no-go gates were written before any result was computed.
+- **Joining the project:** [docs/handover.md](docs/handover.md).
 - **Early results:** [docs/weeks-1-to-3-results.md](docs/weeks-1-to-3-results.md). The decision to continue is still open.
 
 This is an independent project. It is not part of DLR's EDEN ISS project or of any other facility listed here.
