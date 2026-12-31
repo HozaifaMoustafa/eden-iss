@@ -32,6 +32,7 @@ updated: 2026-12-31
 ## Next
 
 - Confirm whether simply adding the new days to the training data helps.
+- Repeat the main experiment with faults closer to published failures ([draft design](docs/week-7-realistic-faults.md), waiting for review).
 - Test the detectors on the labelled real fault candidates.
 - Paper draft, a frozen release, then a Streamlit demo.
 
