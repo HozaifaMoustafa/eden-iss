@@ -31,6 +31,16 @@ At most the strongest case per facility and search enters a batch. One randomly 
 - Agreement is reported with Cohen's kappa, together with the share of ordinary periods called a fault.
 - A case counts as a probable fault only when both people say so.
 
+## Change: an expert is added
+
+1 January 2027. The first labeller had finished and said that they are not an expert. The second had not sent any labels. No labels had been compared with each other or with the list of reasons.
+
+- A person who works with greenhouses or with climate sensors labels the same pictures, under the same rules and without seeing other answers.
+- **The expert's label decides.** A case counts as a probable fault when the expert says so. This replaces the last rule above.
+- The two earlier sets of labels are kept and reported as labels by non-experts, with Cohen's kappa between each pair of labellers.
+- The list of reasons stays closed until all three have finished.
+- If no expert is found before the paper is drafted, the original rule applies, and the paper says that no expert was involved.
+
 ## Known limits
 
 - The searches find only the kinds of fault they look for, so this cannot measure how common real faults are.

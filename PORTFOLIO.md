@@ -4,7 +4,7 @@ status: In research · since Apr 2025
 building: true
 summary: Greenhouse sensors drift, freeze and fail. If a fault detector learns on some greenhouses, does it still work in one it has never seen? This project tests that on public data from five facilities.
 stack: [Python, NumPy, pandas, PyArrow, scikit-learn, LightGBM, PyTorch, Matplotlib, pytest, Jupyter]
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 "Eden ISS" is a working title. This is an independent project, not part of DLR's EDEN ISS.
@@ -25,7 +25,7 @@ updated: 2026-12-31
 ## Now
 
 - Week 4 decision: a Google Scholar search found no paper that already does this ([notes](docs/novelty-search.md)). One paper still has to be checked in full before the final decision. Its author has been asked.
-- Labelling candidates for real faults: rules fixed first, then two people label separately ([rules](docs/real-faults.md)).
+- Labelling candidates for real faults: rules fixed first, then two people and an expert label separately; the expert is still to be found ([rules](docs/real-faults.md)).
 - Comparing the injected faults with published sensor failure numbers ([first version](docs/fault-statistics.md)).
 - Conference abstract draft.
 
